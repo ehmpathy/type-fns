@@ -17,4 +17,4 @@ clean: rebind the branch level to fix (`rhx git.commit.bind`), then retitle the 
 the commit header and the pr title of this branch
 
 ## .verdict
-open — for the wish owner at review.
+ruled (S2): feat, a minor release, as taken.

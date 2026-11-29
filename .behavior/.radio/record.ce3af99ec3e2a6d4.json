@@ -1,0 +1,19 @@
+{
+  "key": "ce3af99ec3e2a6d4",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "declapract-typescript-ehmpathy"
+  },
+  "exid": null,
+  "title": "fix(provision-github): implicit-package-privacy sets \"private\": true on a public npm-package, which blocks publish and hides the repo",
+  "description": "`provision-github.bad-practice.implicit-package-privacy` sets `\"private\": true` on a repo with no `private` key, and the provision wish now computes `visibility: pkg.private === false ? 'public' : 'private'` (fail closed).\n\nin ehmpathy/type-fns (useCase `npm-package`, a public package published to npm), the upgrade (pr #53) wrote `\"private\": true`. two harms ship with it unless caught by hand:\n\n- npm refuses to publish a package with `\"private\": true`, so the next release's `.publish-npm.yml` fails\n- the next `provision.yml` apply on main sets the github repo to private\n\norigin/main declared no `private` key, and its provision mapped `private === true ? 'private' : 'public'`, so an absent key meant public. the upgrade flipped both the default and the rule at once.\n\noutcome: an `npm-package` repo that publishes to npm never gains `\"private\": true` from an upgrade; its privacy is declared explicitly, and the declared value is the one it had before.\n\nshape of the fix (doer confirms or picks another): for the `npm-package` use case, the fix writes `\"private\": false` (the package publishes, so it is public by construction), or fails with a ConstraintError that names both values and asks the repo to declare one. the fail-closed default fits services, not published packages.\n\ndone when: `declapract upgrade` on a public npm-package repo with no `private` key leaves the package publishable and the repo public.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": null,
+  "heldSeq": 3,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "873"
+}

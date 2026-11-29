@@ -1,6 +1,6 @@
 import { getError } from 'test-fns';
 
-import type { NotNull } from '@src/checks/isNotNull';
+import type { NotNull } from '@/src/checks/isNotNull';
 
 import { asAssure, withAssure } from './withAssure';
 

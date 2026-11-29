@@ -1,6 +1,12 @@
 # the rhachet actor sandbox: gitignored, local-only, vendors third-party plugins with their own deps
 ignorePatterns:
   - .agent
+  - .agent/.actors
+  - .agent/.cache
+  - .temp
+  - .claude
+  - .agent/repo=*
+  - "!.agent/repo=.this"
 ignores:
   - depcheck
   - declapract
@@ -17,7 +23,6 @@ ignores:
   - rhachet-roles-bhuild
   - rhachet-roles-ehmpathy
   - "@tsconfig/node20"
-  - "@tsconfig/node-lts-strictest"
   - "@tsconfig/strictest"
   - "@biomejs/biome"
   - esbuild-register
@@ -27,7 +32,11 @@ ignores:
   - tsc-alias
   - yalc
   - type-fns
-  - core-js
-  - ts-jest
-  - ts-node
   - "@jest/globals"
+  - "@/*"
+  - "@/.*"
+  - rhachet*
+  - declastruct-aws
+  - declastruct-unix-network
+  - test-fns
+  - yaml

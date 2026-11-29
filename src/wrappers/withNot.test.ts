@@ -1,4 +1,4 @@
-import { hasId } from '@src/checks/hasId';
+import { hasId } from '@/src/checks/hasId';
 
 import { withNot } from './withNot';
 

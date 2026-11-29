@@ -1,7 +1,7 @@
 import { ConstraintError } from 'helpful-errors';
 
-import { isPresent } from '@src/checks/isPresent';
-import type { FrozenDeep } from '@src/types/FrozenDeep';
+import { isPresent } from '@/src/checks/isPresent';
+import type { FrozenDeep } from '@/src/types/FrozenDeep';
 
 import { kindsWithSlotMutators } from './kindsWithSlotMutators';
 

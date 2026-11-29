@@ -1,13 +1,13 @@
 org: ehmpathy
 extends:
+  - .agent/repo=bhrain/role=driver/keyrack.yml
   - .agent/repo=bhrain/role=reviewer/keyrack.yml
   - .agent/repo=bhuild/role=dispatcher/keyrack.yml
   - .agent/repo=ehmpathy/role=mechanic/keyrack.yml
+  - .agent/repo=ghlitch/role=observer/keyrack.yml
+  - .agent/repo=ghlitch/role=operator/keyrack.yml
 env.prod: null
 env.prep: null
 env.test:
-  # this repo's tests call no model; the extended mechanic role declares FIREWORKS_API_KEY for
-  # its review lanes, so waive it whenever CI is set (github always sets CI=true) to let the
-  # integration and acceptance jobs boot. locally CI is unset, so the key stays required
   - key: FIREWORKS_API_KEY
     is-optional-if-has: CI

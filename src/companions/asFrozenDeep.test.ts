@@ -1,7 +1,7 @@
 import { ConstraintError } from 'helpful-errors';
 import { getError } from 'test-fns';
 
-import type { FrozenDeep } from '@src/types/FrozenDeep';
+import type { FrozenDeep } from '@/src/types/FrozenDeep';
 
 import { asFrozenDeep } from './asFrozenDeep';
 

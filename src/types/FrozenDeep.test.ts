@@ -1,4 +1,5 @@
-import * as root from '../index';
+import * as root from '@/src/index';
+
 import type { FrozenDeep, FrozenMap, FrozenSet } from './FrozenDeep';
 
 type Stamp = string & { _dglo: 'iso-time.IsoTimeStamp' };

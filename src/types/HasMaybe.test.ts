@@ -1,4 +1,5 @@
-import type { HasMetadata } from '../checks/hasMetadata';
+import type { HasMetadata } from '@/src/checks/hasMetadata';
+
 import type { HasMaybe } from './HasMaybe';
 
 describe('HasMaybe', () => {

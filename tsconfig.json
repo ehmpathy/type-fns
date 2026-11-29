@@ -4,7 +4,6 @@
     "@tsconfig/node20/tsconfig.json"
   ],
   "compilerOptions": {
-    "importsNotUsedAsValues": "remove",
     "noPropertyAccessFromIndexSignature": false,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
@@ -15,23 +14,24 @@
     "outDir": "dist",
     "target": "es2020",
     "exactOptionalPropertyTypes": false,
-    "baseUrl": ".",
-    "paths": {
-      "@/*": [
-        "*"
-      ],
-      "@src/*": [
-        "src/*"
-      ]
-    },
     "incremental": true,
     "module": "node16",
-    "moduleResolution": "node16"
+    "moduleResolution": "node16",
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    },
+    "types": [
+      "node",
+      "jest"
+    ]
   },
   "include": [
     "**/*.ts"
   ],
   "exclude": [
+    ".agent/.cache",
     "dist",
     "coverage",
     "node_modules"

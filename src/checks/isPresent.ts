@@ -1,4 +1,4 @@
-import { asAssure } from '@src/wrappers/withAssure';
+import { asAssure } from '@/src/wrappers/withAssure';
 
 import type { NotNull } from './isNotNull';
 import type { IsDefined } from './isNotUndefined';

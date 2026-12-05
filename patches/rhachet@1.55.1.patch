@@ -1,0 +1,62 @@
+diff --git a/dist/domain.operations/keyrack/getKeyrackKeyGrant.js b/dist/domain.operations/keyrack/getKeyrackKeyGrant.js
+--- a/dist/domain.operations/keyrack/getKeyrackKeyGrant.js
++++ b/dist/domain.operations/keyrack/getKeyrackKeyGrant.js
+@@ -10,6 +10,7 @@ const asKeyrackKeyName_1 = require("./asKeyrackKeyName");
+ const asKeyrackKeyOrg_1 = require("./asKeyrackKeyOrg");
+ const sdk_1 = require("./daemon/sdk");
+ const decideIsKeySlugEqual_1 = require("./decideIsKeySlugEqual");
++const getAllKeyrackProbeSlugs_1 = require("./reach/getAllKeyrackProbeSlugs");
+ const inferKeyrackKeyStatusWhenNotGranted_1 = require("./inferKeyrackKeyStatusWhenNotGranted");
+ const inferKeyrackVaultFromKey_1 = require("./inferKeyrackVaultFromKey");
+ const isKeyrackSlugMachineWide_1 = require("./isKeyrackSlugMachineWide");
+@@ -35,16 +36,22 @@ const attemptGrantKey = async (input, context) => {
+         // check os.daemon first — explicit unlock takes precedence
+         // .note = daemon implements env=all fallback internally:
+         //         if org.test.KEY not found, tries org.all.KEY
++        // .patch = ask the daemon for every probe shot (the org's own, then @all), so a daemon of
++        //          any version serves the @all fallback; the first shot in probe order wins
++        const slugsToProbe = (0, getAllKeyrackProbeSlugs_1.getAllKeyrackProbeSlugs)({ slug });
+         const daemonResult = await (0, sdk_1.daemonAccessGet)({
+-            slugs: [slug],
++            slugs: slugsToProbe,
+             reach,
+             owner: context.owner,
+         });
+         if (daemonResult) {
+-            // find exact match or env=all fallback
++            // find the first probe shot the daemon answered, in probe order
+             // .note = daemon returns key with its actual slug (e.g., org.all.KEY)
+             //         when it falls back from org.test.KEY → org.all.KEY
+-            const keyEntry = daemonResult.keys.find((k) => (0, decideIsKeySlugEqual_1.decideIsKeySlugEqual)({ desired: slug, proposed: k.slug }));
++            const keyEntry = slugsToProbe
++                .map((probe) => daemonResult.keys.find((k) => k.slug === probe))
++                .find((k) => !!k) ??
++                daemonResult.keys.find((k) => (0, decideIsKeySlugEqual_1.decideIsKeySlugEqual)({ desired: slug, proposed: k.slug }));
+             if (keyEntry) {
+                 // preserve original vault from when key was unlocked
+                 // (e.g., os.direct, os.secure — not 'os.daemon')
+diff --git a/dist/domain.operations/keyrack/reach/getAllKeyrackProbeSlugs.js b/dist/domain.operations/keyrack/reach/getAllKeyrackProbeSlugs.js
+--- a/dist/domain.operations/keyrack/reach/getAllKeyrackProbeSlugs.js
++++ b/dist/domain.operations/keyrack/reach/getAllKeyrackProbeSlugs.js
+@@ -23,10 +23,18 @@ const getEnvAllFallbackSlug_1 = require("../../../domain.objects/keyrack/getEnvA
+  *         every already-`env=all` caller reads exactly what it read before
+  */
+ const getAllKeyrackProbeSlugs = (input) => {
++    // the org's own shots first: the slug as asked, then its env=all twin
+     const slugForEnvAll = (0, getEnvAllFallbackSlug_1.getEnvAllFallbackSlug)({ for: { slug: input.slug } });
+-    if (!slugForEnvAll)
+-        return [input.slug];
+-    return [input.slug, slugForEnvAll];
++    const slugsOfOrg = slugForEnvAll ? [input.slug, slugForEnvAll] : [input.slug];
++    // .patch = then the machine-wide @all tier, which serves every org. it sits AFTER the org's
++    //          shots, so a key declared under the repo's own org still wins. an @all slug, or a
++    //          malformed one, gains no second @all tier
++    const parts = input.slug.split('.');
++    if (parts.length < 3 || parts[0] === '@all')
++        return slugsOfOrg;
++    const slugForAll = ['@all', ...parts.slice(1)].join('.');
++    const slugForAllEnvAll = (0, getEnvAllFallbackSlug_1.getEnvAllFallbackSlug)({ for: { slug: slugForAll } });
++    return [...slugsOfOrg, slugForAll, ...(slugForAllEnvAll ? [slugForAllEnvAll] : [])];
+ };
+ exports.getAllKeyrackProbeSlugs = getAllKeyrackProbeSlugs;
+ //# sourceMappingURL=getAllKeyrackProbeSlugs.js.map

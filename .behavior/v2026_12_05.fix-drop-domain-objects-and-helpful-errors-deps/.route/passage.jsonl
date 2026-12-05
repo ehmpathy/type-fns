@@ -1,0 +1,108 @@
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-grounded-in-reality"}
+{"stone":"1.vision","status":"promised","reason":"promised review.self: has-grounded-in-reality"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-experience-coverage"}
+{"stone":"1.vision","status":"promised","reason":"promised review.self: has-experience-coverage"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-rendered-stdout"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-rendered-stdout"}
+{"stone":"1.vision","status":"promised","reason":"promised review.self: has-rendered-stdout"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-questioned-requirements"}
+{"stone":"1.vision","status":"promised","reason":"promised review.self: has-questioned-requirements"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-questioned-assumptions"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-questioned-assumptions"}
+{"stone":"1.vision","status":"promised","reason":"promised review.self: has-questioned-assumptions"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-questioned-questions"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-questioned-questions"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-questioned-questions"}
+{"stone":"1.vision","status":"promised","reason":"promised review.self: has-questioned-questions"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"poured","level":1}
+{"stone":"1.vision","status":"blocked","blocker":"review.peer","reason":"blockers exceed threshold (1 > 0); wait for human approval"}
+{"stone":"1.vision","status":"conceded","reviewer":"dimensional-decomposition","about":"blocker.1","given":"1.vision._.review.i001.15e28f76a503c6d1ac.r001._.given.by_peer.dimensional-decomposition.md","severity":"urgent","reason":"conceded review.peer: dimensional-decomposition blocker.1 (urgent)"}
+{"stone":"1.vision","status":"conceded","reviewer":"dimensional-decomposition","about":"nitpick.1","given":"1.vision._.review.i001.15e28f76a503c6d1ac.r001._.given.by_peer.dimensional-decomposition.md","severity":"better","reason":"conceded review.peer: dimensional-decomposition nitpick.1 (better)"}
+{"stone":"1.vision","status":"conceded","reviewer":"dimensional-decomposition","about":"nitpick.2","given":"1.vision._.review.i001.15e28f76a503c6d1ac.r001._.given.by_peer.dimensional-decomposition.md","severity":"better","reason":"conceded review.peer: dimensional-decomposition nitpick.2 (better)"}
+{"stone":"1.vision","status":"conceded","reviewer":"dimensional-decomposition","about":"nitpick.3","given":"1.vision._.review.i001.15e28f76a503c6d1ac.r001._.given.by_peer.dimensional-decomposition.md","severity":"better","reason":"conceded review.peer: dimensional-decomposition nitpick.3 (better)"}
+{"stone":"1.vision","status":"conceded","reviewer":"dimensional-decomposition","about":"nitpick.4","given":"1.vision._.review.i001.15e28f76a503c6d1ac.r001._.given.by_peer.dimensional-decomposition.md","severity":"better","reason":"conceded review.peer: dimensional-decomposition nitpick.4 (better)"}
+{"stone":"1.vision","status":"conceded","reviewer":"experience-coverage","about":"nitpick.1","given":"1.vision._.review.i001.15e28f76a503c6d1ac.r002._.given.by_peer.experience-coverage.md","severity":"better","reason":"conceded review.peer: experience-coverage nitpick.1 (better)"}
+{"stone":"1.vision","status":"conceded","reviewer":"experience-coverage","about":"nitpick.2","given":"1.vision._.review.i001.15e28f76a503c6d1ac.r002._.given.by_peer.experience-coverage.md","severity":"better","reason":"conceded review.peer: experience-coverage nitpick.2 (better)"}
+{"stone":"1.vision","status":"absorbed","reason":"absorbed review.peer: dimensional-decomposition"}
+{"stone":"1.vision","status":"absorbed","reason":"absorbed review.peer: experience-coverage"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"approval","reason":"wait for human approval"}
+{"stone":"1.vision","status":"conceded","reviewer":"dimensional-decomposition","about":"nitpick.1","given":"1.vision._.review.i002.99d0fa2433c477f0e4.r001._.given.by_peer.dimensional-decomposition.md","severity":"better","reason":"conceded review.peer: dimensional-decomposition nitpick.1 (better)"}
+{"stone":"1.vision","status":"conceded","reviewer":"experience-coverage","about":"nitpick.1","given":"1.vision._.review.i002.99d0fa2433c477f0e4.r002._.given.by_peer.experience-coverage.md","severity":"better","reason":"conceded review.peer: experience-coverage nitpick.1 (better)"}
+{"stone":"1.vision","status":"absorbed","reason":"absorbed review.peer: dimensional-decomposition"}
+{"stone":"1.vision","status":"absorbed","reason":"absorbed review.peer: experience-coverage"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"approval","reason":"wait for human approval"}
+{"stone":"1.vision","status":"conceded","reviewer":"dimensional-decomposition","about":"nitpick.1","given":"1.vision._.review.i003.a1c5feb70a2609ee6d.r001._.given.by_peer.dimensional-decomposition.md","severity":"better","reason":"conceded review.peer: dimensional-decomposition nitpick.1 (better)"}
+{"stone":"1.vision","status":"conceded","reviewer":"dimensional-decomposition","about":"nitpick.2","given":"1.vision._.review.i003.a1c5feb70a2609ee6d.r001._.given.by_peer.dimensional-decomposition.md","severity":"better","reason":"conceded review.peer: dimensional-decomposition nitpick.2 (better)"}
+{"stone":"1.vision","status":"absorbed","reason":"absorbed review.peer: dimensional-decomposition"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"blocked","blocker":"approval","reason":"wait for human approval"}
+{"stone":"1.vision","status":"approved"}
+{"stone":"1.vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"1.vision","status":"passed"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-pruned-yagni"}
+{"stone":"5.1.execution.from_vision","status":"promised","reason":"promised review.self: has-pruned-yagni"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-pruned-backcompat"}
+{"stone":"5.1.execution.from_vision","status":"promised","reason":"promised review.self: has-pruned-backcompat"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-consistent-mechanisms"}
+{"stone":"5.1.execution.from_vision","status":"promised","reason":"promised review.self: has-consistent-mechanisms"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.self","reason":"review.self required: has-consistent-conventions"}
+{"stone":"5.1.execution.from_vision","status":"promised","reason":"promised review.self: has-consistent-conventions"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.self","reason":"review.self required: behavior-declaration-coverage"}
+{"stone":"5.1.execution.from_vision","status":"promised","reason":"promised review.self: behavior-declaration-coverage"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.self","reason":"review.self required: behavior-declaration-adherance"}
+{"stone":"5.1.execution.from_vision","status":"promised","reason":"promised review.self: behavior-declaration-adherance"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.self","reason":"review.self required: role-standards-adherance"}
+{"stone":"5.1.execution.from_vision","status":"promised","reason":"promised review.self: role-standards-adherance"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.self","reason":"review.self required: role-standards-coverage"}
+{"stone":"5.1.execution.from_vision","status":"promised","reason":"promised review.self: role-standards-coverage"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"poured","level":1}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.peer","reason":"blockers exceed threshold (4 > 0)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"mech-decode-friction","about":"nitpick.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r003._.given.by_peer.mech-decode-friction.md","severity":"better","reason":"conceded review.peer: mech-decode-friction nitpick.1 (better)"}
+{"stone":"5.1.execution.from_vision","status":"disputed","reviewer":"arch-opport-decomposition","about":"nitpick.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r004._.given.by_peer.arch-opport-decomposition.md","fulcrum":".behavior/v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps/.fulcrums/inventory.of=fulcrums.case=F9-the-mirror-reads-error-expand-at-load-as-helpful-errors-does.md","reason":"disputed review.peer: arch-opport-decomposition nitpick.1"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"arch-smell-scopeleaks","about":"nitpick.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r005._.given.by_peer.arch-smell-scopeleaks.md","severity":"better","reason":"conceded review.peer: arch-smell-scopeleaks nitpick.1 (better)"}
+{"stone":"5.1.execution.from_vision","status":"disputed","reviewer":"arch-smell-scopeleaks","about":"nitpick.2","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r005._.given.by_peer.arch-smell-scopeleaks.md","fulcrum":".behavior/v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps/.fulcrums/inventory.of=fulcrums.case=F9-the-mirror-reads-error-expand-at-load-as-helpful-errors-does.md","reason":"disputed review.peer: arch-smell-scopeleaks nitpick.2"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"arch-hazards-maintenance","about":"nitpick.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r006._.given.by_peer.arch-hazards-maintenance.md","severity":"better","reason":"conceded review.peer: arch-hazards-maintenance nitpick.1 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"arch-hazards-maintenance","about":"nitpick.2","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r006._.given.by_peer.arch-hazards-maintenance.md","severity":"better","reason":"conceded review.peer: arch-hazards-maintenance nitpick.2 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"arch-hazards-maintenance","about":"nitpick.3","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r006._.given.by_peer.arch-hazards-maintenance.md","severity":"better","reason":"conceded review.peer: arch-hazards-maintenance nitpick.3 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"arch-hazards-behavior","about":"blocker.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r007._.given.by_peer.arch-hazards-behavior.md","severity":"better","reason":"conceded review.peer: arch-hazards-behavior blocker.1 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"arch-hazards-behavior","about":"nitpick.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r007._.given.by_peer.arch-hazards-behavior.md","severity":"better","reason":"conceded review.peer: arch-hazards-behavior nitpick.1 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"arch-hazards-behavior","about":"nitpick.2","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r007._.given.by_peer.arch-hazards-behavior.md","severity":"better","reason":"conceded review.peer: arch-hazards-behavior nitpick.2 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"arch-hazards-behavior","about":"nitpick.3","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r007._.given.by_peer.arch-hazards-behavior.md","severity":"better","reason":"conceded review.peer: arch-hazards-behavior nitpick.3 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"arch-hazards-behavior","about":"nitpick.4","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r007._.given.by_peer.arch-hazards-behavior.md","severity":"better","reason":"conceded review.peer: arch-hazards-behavior nitpick.4 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"behavior-intent-coverage","about":"blocker.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r008._.given.by_peer.behavior-intent-coverage.md","severity":"better","reason":"conceded review.peer: behavior-intent-coverage blocker.1 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"behavior-intent-coverage","about":"nitpick.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r008._.given.by_peer.behavior-intent-coverage.md","severity":"better","reason":"conceded review.peer: behavior-intent-coverage nitpick.1 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"ergo-friction-hazards","about":"blocker.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r009._.given.by_peer.ergo-friction-hazards.md","severity":"better","reason":"conceded review.peer: ergo-friction-hazards blocker.1 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"ergo-friction-hazards","about":"blocker.2","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r009._.given.by_peer.ergo-friction-hazards.md","severity":"better","reason":"conceded review.peer: ergo-friction-hazards blocker.2 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"ergo-friction-hazards","about":"nitpick.1","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r009._.given.by_peer.ergo-friction-hazards.md","severity":"better","reason":"conceded review.peer: ergo-friction-hazards nitpick.1 (better)"}
+{"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"ergo-friction-hazards","about":"nitpick.2","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r009._.given.by_peer.ergo-friction-hazards.md","severity":"better","reason":"conceded review.peer: ergo-friction-hazards nitpick.2 (better)"}
+{"stone":"5.1.execution.from_vision","status":"disputed","reviewer":"ergo-friction-hazards","about":"nitpick.3","given":"5.1.execution.from_vision._.review.i001.41f463c6523f4cb9cd.r009._.given.by_peer.ergo-friction-hazards.md","fulcrum":".behavior/v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps/.fulcrums/inventory.of=fulcrums.case=F8-husky-caps-stay-until-the-practice-fixes-them.md","reason":"disputed review.peer: ergo-friction-hazards nitpick.3"}
+{"stone":"5.1.execution.from_vision","status":"absorbed","reason":"absorbed review.peer: mech-decode-friction"}
+{"stone":"5.1.execution.from_vision","status":"absorbed","reason":"absorbed review.peer: arch-opport-decomposition"}
+{"stone":"5.1.execution.from_vision","status":"absorbed","reason":"absorbed review.peer: arch-smell-scopeleaks"}
+{"stone":"5.1.execution.from_vision","status":"absorbed","reason":"absorbed review.peer: arch-hazards-maintenance"}
+{"stone":"5.1.execution.from_vision","status":"absorbed","reason":"absorbed review.peer: arch-hazards-behavior"}
+{"stone":"5.1.execution.from_vision","status":"absorbed","reason":"absorbed review.peer: behavior-intent-coverage"}
+{"stone":"5.1.execution.from_vision","status":"absorbed","reason":"absorbed review.peer: ergo-friction-hazards"}
+{"stone":"5.1.execution.from_vision","status":"blocked"}

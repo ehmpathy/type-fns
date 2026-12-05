@@ -1,0 +1,15 @@
+slug: 'drive-drop-cycle-deps'
+source: 'peer:human'
+status:
+  choice: 'blocked'
+  reason: '1.vision reviewed clean (0 blockers, every nitpick answered); awaits human approval of the vision and of fulcrums F1, F3, F5'
+updatedAt: '2026-12-05'
+why:
+  ask: 'hi, please drive'
+  purpose: 'the route v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps must reach its end so type-fns sheds domain-objects and helpful-errors'
+  benefit: 'the helpful-errors -> type-fns -> domain-objects cycle breaks; iso-price#17 and rhachet-brains-openrouter#37 unblock'
+what:
+  outcome: 'type-fns package.json dependencies name neither domain-objects nor helpful-errors, tests green, route stones passed'
+how:
+  task: 'drive 1.vision, 5.1.execution, 5.3.verification in order'
+  gate: 'route.drive reports no next stone; npm deps list clean of both packages'

@@ -1,0 +1,15 @@
+# inventory.of=fulcrums
+
+| case | title | rework | status | confidence |
+|---|---|---|---|---|
+| F1 | cure by inline, not by a bump to helpful-errors 1.7.7 | clean | ruled — confirmed by the director | 100% |
+| F2 | the inline mirrors the full HelpfulError surface, not a minimal Error | clean | best-guess · [answered] by the no-api-change bound | 80% |
+| F3 | the inline stamps the `Symbol.for('helpful-errors')` brand | clean | ruled — confirmed by the director | 100% |
+| F4 | the inline keeps helpful-errors' class names and chain, `HelpfulError → BadRequestError → ConstraintError` | clean | best-guess · [answered] by the byte-identity and name-classifier contracts | 85% |
+| F5 | `instanceof` against helpful-errors' own classes stops to be true for type-fns errors; graded a break | clean | ruled — the director's test, met at rhachet's cli classifier | 100% |
+| F6 | the break rides as `fix(deps)!:` plus a `BREAKING CHANGE:` footer, so release is a major | clean | ruled — confirmed by the director | 100% |
+| F7 | the source-side import guard sits at the integration grain, since it reads files | clean | ruled — confirmed by the director | 100% |
+| F8 | the caps in the practice-stamped husky hook stay until the practice fixes them | clean | ruled — confirmed by the director | 100% |
+| F9 | the mirror reads `ERROR_EXPAND` at module load, as helpful-errors does | clean | ruled — confirmed by the director | 100% |
+
+entries: `inventory.of=fulcrums.case=F$n-$slug.md`, one per line above.

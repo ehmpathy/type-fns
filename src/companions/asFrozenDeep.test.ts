@@ -1,6 +1,6 @@
-import { ConstraintError } from 'helpful-errors';
 import { getError } from 'test-fns';
 
+import { ConstraintError } from '@/src/errors/ConstraintError';
 import type { FrozenDeep } from '@/src/types/FrozenDeep';
 
 import { asFrozenDeep } from './asFrozenDeep';
@@ -33,9 +33,9 @@ describe('asFrozenDeep', () => {
     });
 
     it('should return a primitive as-is, branded or plain', () => {
-      const stamp = asFrozenDeep('2026-09-29T00:00:00Z' as Stamp);
+      const stamp = asFrozenDeep('stamp.of.a.lesson' as Stamp);
       const backToStamp: Stamp = stamp;
-      expect(backToStamp).toEqual('2026-09-29T00:00:00Z');
+      expect(backToStamp).toEqual('stamp.of.a.lesson');
       expect(asFrozenDeep(6)).toEqual(6);
       expect(asFrozenDeep(null)).toEqual(null);
       expect(asFrozenDeep(undefined)).toEqual(undefined);

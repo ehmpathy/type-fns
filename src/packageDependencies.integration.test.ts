@@ -33,6 +33,9 @@ describe('packageDependencies', () => {
             // the scan saw the package's entry and the mirror, so an empty offender list is a real verdict
             expect(paths).toContain('src/index.ts');
             expect(paths).toContain('src/errors/HelpfulError.ts');
+            expect(paths).toContain('src/wrappers/withAssure.ts');
+            expect(paths).toContain('src/companions/asFrozenDeep.ts');
+            expect(paths).toContain('src/checks/isPresent.ts');
 
             const offenders = paths
               .map((path) => ({

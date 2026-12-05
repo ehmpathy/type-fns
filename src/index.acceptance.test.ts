@@ -290,6 +290,9 @@ describe('type-fns, built', () => {
         // the scan saw the package's entry and the mirror's declaration, so an empty offender list is a real verdict
         expect(paths).toContain(join(dist, 'index.js'));
         expect(paths).toContain(join(dist, 'errors', 'HelpfulError.d.ts'));
+        expect(paths).toContain(join(dist, 'wrappers', 'withAssure.d.ts'));
+        expect(paths).toContain(join(dist, 'companions', 'asFrozenDeep.d.ts'));
+        expect(paths).toContain(join(dist, 'checks', 'isPresent.d.ts'));
 
         const offenders = paths
           .map((path) => ({

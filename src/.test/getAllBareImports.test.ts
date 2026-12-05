@@ -8,9 +8,14 @@ import { getAllBareImports } from './getAllBareImports';
  */
 const TEST_CASES: {
   description: string;
-  given: { source: string };
+  given: { source: string; alias?: 'allow' | 'forbid' };
   expect: { imports: string[] };
 }[] = [
+  {
+    description: 'the @/ alias, in a built file, where it is unresolvable',
+    given: { source: "import { asX } from '@/src/asX';", alias: 'forbid' },
+    expect: { imports: ['@/src/asX'] },
+  },
   {
     description: 'a relative import',
     given: { source: "import { HelpfulError } from './HelpfulError';" },
@@ -90,7 +95,9 @@ describe('getAllBareImports', () => {
     TEST_CASES.forEach((thisCase) =>
       when(`[t0] it contains ${thisCase.description}`, () => {
         then(`it names ${JSON.stringify(thisCase.expect.imports)}`, () => {
-          expect(getAllBareImports(thisCase.given)).toEqual(
+          expect(
+            getAllBareImports({ alias: 'allow', ...thisCase.given }),
+          ).toEqual(
             thisCase.expect.imports,
           );
         });

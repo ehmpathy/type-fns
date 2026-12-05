@@ -288,6 +288,7 @@ describe('type-fns, built', () => {
             path,
             imports: getAllBareImports({
               source: readFileSync(path, 'utf8'),
+              alias: 'forbid',
             }),
             fix: 'import from a file in src/ instead; type-fns is a leaf, so a shipped file names no package',
           }))

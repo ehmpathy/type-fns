@@ -156,6 +156,31 @@ describe('HelpfulError, the mirror', () => {
       );
     });
 
+    when('[t0b] the cure for the compile-time break is applied', () => {
+      then(
+        'an Error-typed parameter narrows by isHelpfulError, and reads',
+        () => {
+          const asMessage = (input: { error: Error }): string | null =>
+            upstream.isHelpfulError(input.error) ? input.error.message : null;
+          expect(
+            asMessage({ error: new ConstraintError('no swell') }),
+          ).toContain('no swell');
+        },
+      );
+
+      // the unsafe form, pinned so the cure text stays honest: both classes carry a private `original`, so the guard intersects them to `never`
+      then(
+        'a value typed as the mirror class reads as never once narrowed',
+        () => {
+          const error: ConstraintError = new ConstraintError('no swell');
+          if (upstream.isHelpfulError(error)) {
+            // @ts-expect-error: narrowed to never, so no member exists
+            expect(error.message).toBeDefined();
+          }
+        },
+      );
+    });
+
     when(
       '[t1] an assure rejection is classified by instanceof HelpfulError',
       () => {
@@ -183,6 +208,7 @@ describe('HelpfulError, the mirror', () => {
         });
 
         // a bump of helpful-errors that adds a member shows here, before a consumer finds the gap
+        // fix: re-mirror the member in src/errors, then move HELPFUL_ERRORS_VERSION_MIRRORED, or pin the devDependency back
         expect(asMembers({ Class: HelpfulError })).toEqual(
           asMembers({ Class: upstream.HelpfulError }),
         );

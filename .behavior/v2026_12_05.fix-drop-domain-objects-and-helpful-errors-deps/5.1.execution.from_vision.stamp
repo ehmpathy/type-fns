@@ -5,7 +5,7 @@
    ├─ passage = blocked
    ├─ reason = blockers exceed threshold (2 > 0)
    │  ├─ after 1 blocker shed (0 disputed + 1 conceded better)
-   │  └─ after 2 nitpicks shed (1 disputed + 1 conceded better)
+   │  └─ after 8 nitpicks shed (1 disputed + 7 conceded better)
    └─ guard
       ├─ artifacts
       │   ├─ $route/5.1.execution.from_vision.yield.md
@@ -66,15 +66,15 @@
       │   │   ├─ 0 nitpicks ✓
       │   │   ├─ given: .behavior/v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps/.reviews/peer/5.1.execution.from_vision._.review.i003.ed6786006df623d7f8.r009._.given.by_peer.ergo-friction-hazards.md
       │   │   └─ taken: .behavior/v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps/.reviews/peer/5.1.execution.from_vision._.review.i003.ed6786006df623d7f8.r009._.taken.by_self.ergo-friction-hazards.md
-      │   ├─ r10: enroll-impl-behavior-intent (l3, 3/3)
-      │   │   ├─ rejected 185.6s
+      │   ├─ r10: enroll-impl-behavior-intent (l3, 4/4)
+      │   │   ├─ rejected 159.8s
       │   │   ├─ 2 blockers 🔴
       │   │   ├─ 6 nitpicks 🟠
       │   │   ├─ tallied by reviewer@openrouter/deepseek/flash
-      │   │   ├─ given: .behavior/v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps/.reviews/peer/5.1.execution.from_vision._.review.i004.160ff6dff3b8557017.r010._.given.by_peer.enroll-impl-behavior-intent.md
-      │   │   └─ taken: .behavior/v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps/.reviews/peer/5.1.execution.from_vision._.review.i004.160ff6dff3b8557017.r010._.taken.by_self.enroll-impl-behavior-intent.md
+      │   │   ├─ given: .behavior/v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps/.reviews/peer/5.1.execution.from_vision._.review.i005.eef1e3c1434dd4db7e.r010._.given.by_peer.enroll-impl-behavior-intent.md
+      │   │   └─ taken: .behavior/v2026_12_05.fix-drop-domain-objects-and-helpful-errors-deps/.reviews/peer/5.1.execution.from_vision._.review.i005.eef1e3c1434dd4db7e.r010._.taken.by_self.enroll-impl-behavior-intent.md
       │   └─ r11: enroll-impl-arch-defects (l3, 3/3)
-      │       ├─ approved 138.8s
+      │       ├─ approved, cached
       │       ├─ 0 blockers ✓
       │       ├─ 6 nitpicks 🟠
       │       ├─ tallied by reviewer@openrouter/deepseek/flash
@@ -85,7 +85,7 @@
               ├─ finished 0.9s ✗
               └─ reason: blockers exceed threshold (2 > 0)
                  ├─ after 1 blocker shed (0 disputed + 1 conceded better)
-                 └─ after 2 nitpicks shed (1 disputed + 1 conceded better)
+                 └─ after 8 nitpicks shed (1 disputed + 7 conceded better)
 
 🪷 the path continues
    ├─ l1 is terminal (exhausted 🌙) — it no longer blocks you
@@ -102,7 +102,7 @@
    │  │  🪨 run solid skill repo=bhrain/role=driver/skill=route.stone.judge
    │  │
    │  │  passed: false
-   │  │  reason: blockers exceed threshold (2 > 0), after 1 blocker shed (0 disputed + 1 conceded better), 2 nitpicks shed (1 disputed + 1 conceded better)
+   │  │  reason: blockers exceed threshold (2 > 0), after 1 blocker shed (0 disputed + 1 conceded better), 8 nitpicks shed (1 disputed + 7 conceded better)
    │  │
    │  └─
    ├─ stderr
@@ -112,8 +112,8 @@
    │  │     └─ ✋ blocked by constraints
    │  │
    │  │  disputed: 0 blockers, 1 nitpick excluded from the tally
-   │  │  conceded better: 1 blocker, 1 nitpick excluded from the tally
-   │  │  residual: 2/0 blockers, 15/7 nitpicks
+   │  │  conceded better: 1 blocker, 7 nitpicks excluded from the tally
+   │  │  residual: 2/0 blockers, 9/7 nitpicks
    │  │
    │  └─
    └─ passage blocked

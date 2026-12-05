@@ -43,6 +43,9 @@ const MARK_AS_HELPFUL_ERROR = Symbol.for('helpful-errors');
 
 /**
  * .what = the helpful-errors version this mirror renders as, stamped as the brand's value
+ * .note = it stays at the version last mirrored, never at the devDependency's. when a bump of the devDependency fails
+ *         the parity or brand tests in `HelpfulError.test.ts`, re-mirror the changed members from the new version, then
+ *         move this constant to match; or pin the devDependency back
  */
 const HELPFUL_ERRORS_VERSION_MIRRORED = '1.7.5';
 

@@ -14,5 +14,6 @@
 | F10 | the ride-along changes (org-key patch, rhachet upgrade, husky re-stamp) stay in this pr | dirty | best-guess · open for the council; the patch half is the director's call (S2) | 70% |
 | F11 | `asAssure` keeps its raw `input` in the rejection metadata | dirty | best-guess · open for the council | 85% |
 | F12 | the mirror stays one file, a copy of helpful-errors' own | clean | best-guess · open for the council | 65% |
+| F13 | the pr-title gate (`review.yml`) admits `break`, to match the release action | clean | best-guess · the edit was refused by the permission classifier; awaits the director | 80% |
 
 entries: `inventory.of=fulcrums.case=F$n-$slug.md`, one per line above.

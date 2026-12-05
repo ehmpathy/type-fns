@@ -19,7 +19,7 @@ the intent stands; the mechanism changed. the pr title is `break(deps): ship typ
 clean: a title edit before merge, done.
 
 ## .confidence — 90%
-the release action and the merge mode were read at source. the one open read: whether a workflow lints the pr title for `break`; the `pullreq-title` check passed on the new title.
+the release action and the merge mode were read at source. the one open read was whether a workflow lints the pr title for `break`. it does: `.github/workflows/review.yml` lists `types: fix, feat, chore`, so the `pullreq-title` check fails on `break(deps):` ("Unknown release type"). the repo's title gate and its release action disagree; the cure (add `break` to that list) is a ci-config edit that awaits the director's word.
 
 ## .verdict
 amended by evidence — the director's intent kept, the mechanism corrected. reported to the director.

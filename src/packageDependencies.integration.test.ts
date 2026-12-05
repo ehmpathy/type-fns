@@ -39,6 +39,7 @@ describe('packageDependencies', () => {
                 path,
                 imports: getAllBareImports({
                   source: readFileSync(join(ROOT, path), 'utf8'),
+                  alias: 'allow',
                 }),
                 fix: 'import from a file in src/ instead; type-fns is a leaf, so a shipped file names no package',
               }))

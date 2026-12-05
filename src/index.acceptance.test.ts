@@ -6,9 +6,9 @@ import {
 } from 'helpful-errors';
 import { getError, given, then, when } from 'test-fns';
 
+import { getAllBareImports } from '@/src/.test/getAllBareImports';
 import { getAllChainNames } from '@/src/.test/getAllChainNames';
 import { getAllFilesUnder } from '@/src/.test/getAllFilesUnder';
-import { getAllForbiddenImports } from '@/src/.test/getAllForbiddenImports';
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -274,7 +274,7 @@ describe('type-fns, built', () => {
     const dist = join(__dirname, '..', 'dist');
 
     when('[t0] every dist .js and .d.ts file is scanned', () => {
-      then('none imports helpful-errors or domain-objects', () => {
+      then('each imports only its own files or a node: builtin', () => {
         const paths = getAllFilesUnder({ dir: dist }).filter((path) =>
           /\.(js|d\.ts)$/.test(path),
         );
@@ -286,10 +286,10 @@ describe('type-fns, built', () => {
         const offenders = paths
           .map((path) => ({
             path,
-            imports: getAllForbiddenImports({
+            imports: getAllBareImports({
               source: readFileSync(path, 'utf8'),
             }),
-            fix: 'import from a file in src/ instead; type-fns is a leaf, so a shipped file names neither package',
+            fix: 'import from a file in src/ instead; type-fns is a leaf, so a shipped file names no package',
           }))
           .filter((file) => file.imports.length > 0);
         expect(offenders).toEqual([]);

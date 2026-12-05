@@ -4,6 +4,7 @@ import { getError, given, then, when } from 'test-fns';
 import { asErrorRender } from '@/src/.test/asErrorRender';
 import { asAssure } from '@/src/wrappers/withAssure';
 
+import { BadRequestError } from './BadRequestError';
 import { ConstraintError } from './ConstraintError';
 import { HelpfulError } from './HelpfulError';
 
@@ -187,6 +188,9 @@ describe('HelpfulError, the mirror', () => {
         );
         expect(asMembers({ Class: ConstraintError })).toEqual(
           asMembers({ Class: upstream.ConstraintError }),
+        );
+        expect(asMembers({ Class: BadRequestError })).toEqual(
+          asMembers({ Class: upstream.BadRequestError }),
         );
       });
 

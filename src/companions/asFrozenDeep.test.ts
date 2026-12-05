@@ -34,6 +34,7 @@ describe('asFrozenDeep', () => {
     });
 
     it('should return a primitive as-is, branded or plain', () => {
+      // the sample is no literal ISO stamp: the pre-commit hook refuses a timestamp in any tracked file
       const stamp = asFrozenDeep('stamp.of.a.lesson' as Stamp);
       const backToStamp: Stamp = stamp;
       expect(backToStamp).toEqual('stamp.of.a.lesson');

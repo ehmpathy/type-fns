@@ -121,13 +121,16 @@ describe('HelpfulError, the mirror', () => {
   });
 
   given('[case2] an error the mirror mints', () => {
+    // minted once; each then reads it, and none mutates it
+    const minted: ConstraintError = new ConstraintError('no swell');
+
     when('[t0] helpful-errors checks it', () => {
       then('isHelpfulError is true, via the brand', () => {
-        expect(upstream.isHelpfulError(new ConstraintError('x'))).toEqual(true);
+        expect(upstream.isHelpfulError(minted)).toEqual(true);
       });
 
       then('a version gate at 1.7.5 passes, and one above it fails', () => {
-        const error = new ConstraintError('x');
+        const error = minted;
         expect(
           upstream.isHelpfulError(error, { version: { min: '1.7.5' } }),
         ).toEqual(true);
@@ -138,9 +141,7 @@ describe('HelpfulError, the mirror', () => {
 
       // a clamp of today's break (F5): it goes red the day helpful-errors ships a brand-aware instanceof, which retires it
       then("instanceof helpful-errors' own class is false, by design", () => {
-        expect(new ConstraintError('x')).not.toBeInstanceOf(
-          upstream.ConstraintError,
-        );
+        expect(minted).not.toBeInstanceOf(upstream.ConstraintError);
       });
 
       // the compile-time twin of the clamp above: both classes carry a private `original`, which typescript matches by owner
@@ -151,20 +152,18 @@ describe('HelpfulError, the mirror', () => {
             error: upstream.HelpfulError;
           }): upstream.HelpfulError => input.error;
           // @ts-expect-error: the mirror is no subclass of helpful-errors' own, so its private member differs
-          asUpstream({ error: new ConstraintError('x') });
+          asUpstream({ error: minted });
         },
       );
     });
 
-    when('[t0b] the cure for the compile-time break is applied', () => {
+    when('[t1] the cure for the compile-time break is applied', () => {
       then(
         'an Error-typed parameter narrows by isHelpfulError, and reads',
         () => {
           const asMessage = (input: { error: Error }): string | null =>
             upstream.isHelpfulError(input.error) ? input.error.message : null;
-          expect(
-            asMessage({ error: new ConstraintError('no swell') }),
-          ).toContain('no swell');
+          expect(asMessage({ error: minted })).toContain('no swell');
         },
       );
 
@@ -172,17 +171,16 @@ describe('HelpfulError, the mirror', () => {
       then(
         'a value typed as the mirror class reads as never once narrowed',
         () => {
-          const error: ConstraintError = new ConstraintError('no swell');
-          if (upstream.isHelpfulError(error)) {
+          if (upstream.isHelpfulError(minted)) {
             // @ts-expect-error: narrowed to never, so no member exists
-            expect(error.message).toBeDefined();
+            expect(minted.message).toBeDefined();
           }
         },
       );
     });
 
     when(
-      '[t1] an assure rejection is classified by instanceof HelpfulError',
+      '[t2] an assure rejection is classified by instanceof HelpfulError',
       () => {
         then(
           'the check reads false, while isHelpfulError reads true',

@@ -253,10 +253,12 @@ describe('type-fns, built', () => {
     );
 
     when('[t0] isPositive.assure(-1) runs', () => {
+      // thrown once, at scope: useThen proxies its value, so instanceof would read false on it
+      const error = getError(() => isPositive.assure(-1));
+
       then(
         'it throws the exported AssureIsOfTypeRejectionError, which helpful-errors still recognizes',
         () => {
-          const error = getError(() => isPositive.assure(-1));
           expect(error).toBeInstanceOf(pkg.AssureIsOfTypeRejectionError);
           expect(isHelpfulError(error)).toEqual(true);
           expect(getAllChainNames({ of: error })).toEqual([
@@ -270,7 +272,6 @@ describe('type-fns, built', () => {
       then(
         'instanceof helpful-errors HelpfulError reads false, on the copy this repo shares with type-fns',
         () => {
-          const error = getError(() => isPositive.assure(-1));
           expect(error).not.toBeInstanceOf(HelpfulError);
         },
       );

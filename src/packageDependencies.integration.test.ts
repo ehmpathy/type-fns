@@ -52,14 +52,15 @@ describe('packageDependencies', () => {
   });
 
   given('[case2] the type-fns package.json', () => {
+    // read and parsed once; each then asserts a field of the same manifest
+    const manifest = JSON.parse(
+      readFileSync(join(ROOT, 'package.json'), 'utf8'),
+    );
+
     when('[t0] its dependencies are read', () => {
       then(
         'they are empty, so they name neither helpful-errors nor domain-objects',
         () => {
-          const manifest = JSON.parse(
-            readFileSync(join(ROOT, 'package.json'), 'utf8'),
-          );
-
           // type-fns is a leaf: any runtime dependency is a fault, a forbidden one closes a cycle
           expect({
             dependencies: manifest.dependencies ?? {},
@@ -74,10 +75,6 @@ describe('packageDependencies', () => {
       then(
         'no field a consumer installs from names any package, peer and optional ones included',
         () => {
-          const manifest = JSON.parse(
-            readFileSync(join(ROOT, 'package.json'), 'utf8'),
-          );
-
           // a peer or optional entry closes a cycle in a consumer tree as surely as a dependency does
           const fieldsInstalled = [
             'dependencies',

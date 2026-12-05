@@ -1,6 +1,7 @@
-import { ConstraintError } from 'helpful-errors';
+import { isHelpfulError } from 'helpful-errors';
 import { getError } from 'test-fns';
 
+import { ConstraintError } from '@/src/errors/ConstraintError';
 import type { FrozenDeep } from '@/src/types/FrozenDeep';
 
 import { asFrozenDeep } from './asFrozenDeep';
@@ -33,9 +34,10 @@ describe('asFrozenDeep', () => {
     });
 
     it('should return a primitive as-is, branded or plain', () => {
-      const stamp = asFrozenDeep('2026-09-29T00:00:00Z' as Stamp);
+      // the sample is no literal ISO stamp: the pre-commit hook refuses a timestamp in any tracked file
+      const stamp = asFrozenDeep('stamp.of.a.lesson' as Stamp);
       const backToStamp: Stamp = stamp;
-      expect(backToStamp).toEqual('2026-09-29T00:00:00Z');
+      expect(backToStamp).toEqual('stamp.of.a.lesson');
       expect(asFrozenDeep(6)).toEqual(6);
       expect(asFrozenDeep(null)).toEqual(null);
       expect(asFrozenDeep(undefined)).toEqual(undefined);
@@ -213,6 +215,10 @@ describe('asFrozenDeep', () => {
       expect(Object.isFrozen(frozen.view)).toEqual(true);
       const error = getError(() => frozen.view.setInt8(0, 7));
       expect(error).toBeInstanceOf(ConstraintError);
+
+      // the one classification path a consumer keeps: the brand and the class name, since the class is not exported
+      expect(isHelpfulError(error)).toEqual(true);
+      expect(error.constructor.name).toEqual('ConstraintError');
       expect(error.message).toMatchSnapshot();
       expect(frozen.view.getInt8(0)).toEqual(0);
     });

@@ -1,0 +1,273 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] an instance code of null, which opts out of the class code then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": undefined,
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": undefined,
+  "json": {
+    "message": "✋ ConstraintError: no code",
+  },
+  "message": "✋ ConstraintError: no code",
+  "metadata": {},
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] an instance code with a slug, which toJSON includes then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": undefined,
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": {
+    "exit": 2,
+    "http": 400,
+    "slug": "RATE_LIMITED",
+  },
+  "json": {
+    "code": {
+      "exit": 2,
+      "http": 400,
+      "slug": "RATE_LIMITED",
+    },
+    "message": "✋ ConstraintError: rate limited",
+  },
+  "message": "✋ ConstraintError: rate limited",
+  "metadata": {},
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] redact none of the parts, so metadata and cause both stay then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": "declined",
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": {
+    "exit": 2,
+    "http": 400,
+  },
+  "json": {
+    "cause": {},
+    "message": "✋ ConstraintError: payment failed
+
+{
+  "card": "1234"
+}",
+  },
+  "message": "✋ ConstraintError: payment failed
+
+{
+  "card": "1234"
+}",
+  "metadata": {
+    "card": "1234",
+    "cause": [Error: declined],
+  },
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] redact the cause, keep the metadata then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": undefined,
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": {
+    "exit": 2,
+    "http": 400,
+  },
+  "json": {
+    "message": "✋ ConstraintError: payment failed
+
+{
+  "card": "1234"
+}",
+  },
+  "message": "✋ ConstraintError: payment failed
+
+{
+  "card": "1234"
+}",
+  "metadata": {
+    "card": "1234",
+  },
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] redact the metadata and the cause both then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": undefined,
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": {
+    "exit": 2,
+    "http": 400,
+  },
+  "json": {
+    "message": "✋ ConstraintError: payment failed",
+  },
+  "message": "✋ ConstraintError: payment failed",
+  "metadata": undefined,
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] redact the metadata, keep the cause then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": "declined",
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": {
+    "exit": 2,
+    "http": 400,
+  },
+  "json": {
+    "cause": {},
+    "message": "✋ ConstraintError: payment failed",
+  },
+  "message": "✋ ConstraintError: payment failed",
+  "metadata": {
+    "cause": [Error: declined],
+  },
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] static throw, on a subclass then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": undefined,
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": {
+    "exit": 2,
+    "http": 400,
+  },
+  "json": {
+    "message": "✋ ConstraintError: no swell
+
+{
+  "spot": "pipeline"
+}",
+  },
+  "message": "✋ ConstraintError: no swell
+
+{
+  "spot": "pipeline"
+}",
+  "metadata": {
+    "spot": "pipeline",
+  },
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] static wrap, around a sync throw then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": "board snapped",
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": {
+    "exit": 2,
+    "http": 400,
+  },
+  "json": {
+    "cause": {},
+    "message": "✋ ConstraintError: could not surf
+
+{
+  "spot": "pipeline"
+}",
+  },
+  "message": "✋ ConstraintError: could not surf
+
+{
+  "spot": "pipeline"
+}",
+  "metadata": {
+    "cause": [Error: board snapped],
+    "spot": "pipeline",
+  },
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] static wrap, around an async rejection then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": "tide out",
+  "chain": [
+    "HelpfulError",
+  ],
+  "code": undefined,
+  "json": {
+    "cause": {},
+    "message": "could not paddle
+
+{
+  "spot": "trestles"
+}",
+  },
+  "message": "could not paddle
+
+{
+  "spot": "trestles"
+}",
+  "metadata": {
+    "cause": [Error: tide out],
+    "spot": "trestles",
+  },
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] the base class, no metadata then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": undefined,
+  "chain": [
+    "HelpfulError",
+  ],
+  "code": undefined,
+  "json": {
+    "message": "bare",
+  },
+  "message": "bare",
+  "metadata": undefined,
+  "name": "Error",
+}
+`;

@@ -66,6 +66,39 @@ describe('packageDependencies', () => {
           });
         },
       );
+
+      then(
+        'no field a consumer installs from names either package, peer and optional ones included',
+        () => {
+          const manifest = JSON.parse(
+            readFileSync(join(ROOT, 'package.json'), 'utf8'),
+          );
+
+          // a peer or optional entry closes the cycle in a consumer tree as surely as a dependency does
+          const fieldsInstalled = [
+            'dependencies',
+            'peerDependencies',
+            'optionalDependencies',
+            'bundledDependencies',
+          ];
+          const namesForbidden = fieldsInstalled.flatMap((field) =>
+            ['helpful-errors', 'domain-objects'].flatMap((name) => {
+              const entry = manifest[field] ?? {};
+              const isNamed = Array.isArray(entry)
+                ? entry.includes(name)
+                : name in entry;
+              return isNamed ? [`${field}.${name}`] : [];
+            }),
+          );
+          expect({
+            namesForbidden,
+            fix: 'drop it from that field; devDependencies is the only home',
+          }).toEqual({
+            namesForbidden: [],
+            fix: 'drop it from that field; devDependencies is the only home',
+          });
+        },
+      );
     });
   });
 });

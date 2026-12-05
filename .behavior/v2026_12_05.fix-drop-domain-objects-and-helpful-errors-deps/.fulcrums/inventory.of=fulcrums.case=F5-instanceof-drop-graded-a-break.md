@@ -20,6 +20,12 @@ does any caller in a repo that shares type-fns' helpful-errors copy branch on `i
 ## .the dedupe set is wider than the vision said
 every type-fns release before 1.22.0 declared `helpful-errors: ^1.7.3`, a range. pnpm reuses a consumer's own copy where it satisfies that range, so the shared set is not just the 8 repos at exactly 1.7.5: a consumer at 1.7.3 can share too. the pr's caller list therefore walks every org repo that depends on type-fns and classifies by `instanceof HelpfulError`, and marks each as confirmed or unconfirmed shared.
 
+## .the type-grain delta — same cause, found by peer review r10
+the mirror is no subclass of helpful-errors' own class, so a second delta rides with `instanceof`: at compile time, a type-fns error does not assign to a parameter typed `HelpfulError` from helpful-errors. both `.d.ts` files carry `private readonly original`, and typescript matches a private member by the class that owns it, so the mirror-to-upstream direction cannot fit by any shape of the copy. a consumer that types a logger or classifier with helpful-errors' class sees `TS2322` on a type-fns error.
+- it is part of this fork's break, not a new fork: same cause, same title (`!`), same release
+- clamped by `// @ts-expect-error` in `src/errors/HelpfulError.test.ts` `[case2][t0]`: the typecheck goes red the day the mirror becomes assignable
+- named in the pr body
+
 ## .taken
 B, settled by the read above — no longer a best guess.
 

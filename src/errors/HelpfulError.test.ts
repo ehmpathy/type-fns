@@ -135,11 +135,24 @@ describe('HelpfulError, the mirror', () => {
         ).toEqual(false);
       });
 
+      // a clamp of today's break (F5): it goes red the day helpful-errors ships a brand-aware instanceof, which retires it
       then("instanceof helpful-errors' own class is false, by design", () => {
         expect(new ConstraintError('x')).not.toBeInstanceOf(
           upstream.ConstraintError,
         );
       });
+
+      // the compile-time twin of the clamp above: both classes carry a private `original`, which typescript matches by owner
+      then(
+        "it does not assign to a parameter typed with helpful-errors' class",
+        () => {
+          const asUpstream = (input: {
+            error: upstream.HelpfulError;
+          }): upstream.HelpfulError => input.error;
+          // @ts-expect-error: the mirror is no subclass of helpful-errors' own, so its private member differs
+          asUpstream({ error: new ConstraintError('x') });
+        },
+      );
     });
 
     when(
@@ -158,5 +171,24 @@ describe('HelpfulError, the mirror', () => {
         );
       },
     );
+  });
+
+  given('[case3] the member surface of each mirrored class', () => {
+    when('[t0] its own statics and prototype members are listed', () => {
+      then('they match those of the class in helpful-errors', () => {
+        const asMembers = (input: { Class: Function }) => ({
+          statics: Object.getOwnPropertyNames(input.Class).sort(),
+          prototype: Object.getOwnPropertyNames(input.Class.prototype).sort(),
+        });
+
+        // a bump of helpful-errors that adds a member shows here, before a consumer finds the gap
+        expect(asMembers({ Class: HelpfulError })).toEqual(
+          asMembers({ Class: upstream.HelpfulError }),
+        );
+        expect(asMembers({ Class: ConstraintError })).toEqual(
+          asMembers({ Class: upstream.ConstraintError }),
+        );
+      });
+    });
   });
 });

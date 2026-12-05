@@ -8,6 +8,3 @@ extends:
   - .agent/repo=ghlitch/role=operator/keyrack.yml
 env.prod: null
 env.prep: null
-env.test:
-  - key: FIREWORKS_API_KEY
-    is-optional-if-has: CI

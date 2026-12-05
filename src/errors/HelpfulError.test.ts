@@ -189,6 +189,17 @@ describe('HelpfulError, the mirror', () => {
           asMembers({ Class: upstream.ConstraintError }),
         );
       });
+
+      // the brand is a symbol key, so the name lists above skip it; its value is the version the mirror stamps
+      then('the brand it stamps equals the one helpful-errors stamps', () => {
+        const asBrand = (input: { Class: Function }) =>
+          (input.Class as unknown as Record<symbol, unknown>)[
+            Symbol.for('helpful-errors')
+          ];
+        expect(asBrand({ Class: HelpfulError })).toEqual(
+          asBrand({ Class: upstream.HelpfulError }),
+        );
+      });
     });
   });
 });

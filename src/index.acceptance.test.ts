@@ -289,6 +289,7 @@ describe('type-fns, built', () => {
             imports: getAllForbiddenImports({
               source: readFileSync(path, 'utf8'),
             }),
+            fix: 'import from a file in src/ instead; type-fns is a leaf, so a shipped file names neither package',
           }))
           .filter((file) => file.imports.length > 0);
         expect(offenders).toEqual([]);

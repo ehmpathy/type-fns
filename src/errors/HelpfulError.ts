@@ -51,8 +51,11 @@ const HELPFUL_ERRORS_VERSION_MIRRORED = '1.7.5';
  * .why = a dependency on the global process env, frozen at import, kept on purpose: the mirror must render
  *        byte for byte as helpful-errors does, which reads `ERROR_EXPAND` the same way. a test that varies
  *        it must load a fresh module registry
+ * .note = a realm with no `process` reads as expanded, which is what an absent var reads as; the guard keeps
+ *         a browser bundle of type-fns from a `ReferenceError` at import, and changes no render
  */
-const SHOULD_EXPAND_ERROR = process.env.ERROR_EXPAND !== 'false';
+const SHOULD_EXPAND_ERROR =
+  typeof process === 'undefined' || process.env.ERROR_EXPAND !== 'false';
 
 /**
  * .what = the class-level statics a subclass may declare

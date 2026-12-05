@@ -13,5 +13,6 @@
 | F9 | the mirror reads `ERROR_EXPAND` at module load, as helpful-errors does | clean | ruled — confirmed by the director | 100% |
 | F10 | the ride-along changes (org-key patch, rhachet upgrade, husky re-stamp) stay in this pr | dirty | best-guess · open for the council; the patch half is the director's call (S2) | 70% |
 | F11 | `asAssure` keeps its raw `input` in the rejection metadata | dirty | best-guess · open for the council | 85% |
+| F12 | the mirror stays one file, a copy of helpful-errors' own | clean | best-guess · open for the council | 65% |
 
 entries: `inventory.of=fulcrums.case=F$n-$slug.md`, one per line above.

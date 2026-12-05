@@ -1,3 +1,4 @@
+import { isHelpfulError } from 'helpful-errors';
 import { getError } from 'test-fns';
 
 import { ConstraintError } from '@/src/errors/ConstraintError';
@@ -213,6 +214,10 @@ describe('asFrozenDeep', () => {
       expect(Object.isFrozen(frozen.view)).toEqual(true);
       const error = getError(() => frozen.view.setInt8(0, 7));
       expect(error).toBeInstanceOf(ConstraintError);
+
+      // the one classification path a consumer keeps: the brand and the class name, since the class is not exported
+      expect(isHelpfulError(error)).toEqual(true);
+      expect(error.constructor.name).toEqual('ConstraintError');
       expect(error.message).toMatchSnapshot();
       expect(frozen.view.getInt8(0)).toEqual(0);
     });

@@ -1,7 +1,7 @@
 import { given, then, when } from 'test-fns';
 
+import { getAllBareImports } from '@/src/.test/getAllBareImports';
 import { getAllFilesUnder } from '@/src/.test/getAllFilesUnder';
-import { getAllForbiddenImports } from '@/src/.test/getAllForbiddenImports';
 
 import { readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -23,26 +23,29 @@ describe('packageDependencies', () => {
     when(
       '[t0] every runtime file under src/ is scanned for its imports, type imports included',
       () => {
-        then('none imports helpful-errors or domain-objects', () => {
-          const paths = getAllFilesUnder({ dir: join(ROOT, 'src') })
-            .map((path) => relative(ROOT, path))
-            .filter((path) => isRuntimeSource({ path }));
+        then(
+          'each imports only its own files, the @/ alias, or a node: builtin',
+          () => {
+            const paths = getAllFilesUnder({ dir: join(ROOT, 'src') })
+              .map((path) => relative(ROOT, path))
+              .filter((path) => isRuntimeSource({ path }));
 
-          // the scan saw the package's entry and the mirror, so an empty offender list is a real verdict
-          expect(paths).toContain('src/index.ts');
-          expect(paths).toContain('src/errors/HelpfulError.ts');
+            // the scan saw the package's entry and the mirror, so an empty offender list is a real verdict
+            expect(paths).toContain('src/index.ts');
+            expect(paths).toContain('src/errors/HelpfulError.ts');
 
-          const offenders = paths
-            .map((path) => ({
-              path,
-              imports: getAllForbiddenImports({
-                source: readFileSync(join(ROOT, path), 'utf8'),
-              }),
-              fix: 'import the error classes from src/errors/ instead; type-fns is a leaf',
-            }))
-            .filter((file) => file.imports.length > 0);
-          expect(offenders).toEqual([]);
-        });
+            const offenders = paths
+              .map((path) => ({
+                path,
+                imports: getAllBareImports({
+                  source: readFileSync(join(ROOT, path), 'utf8'),
+                }),
+                fix: 'import from a file in src/ instead; type-fns is a leaf, so a shipped file names no package',
+              }))
+              .filter((file) => file.imports.length > 0);
+            expect(offenders).toEqual([]);
+          },
+        );
       },
     );
   });
@@ -68,34 +71,30 @@ describe('packageDependencies', () => {
       );
 
       then(
-        'no field a consumer installs from names either package, peer and optional ones included',
+        'no field a consumer installs from names any package, peer and optional ones included',
         () => {
           const manifest = JSON.parse(
             readFileSync(join(ROOT, 'package.json'), 'utf8'),
           );
 
-          // a peer or optional entry closes the cycle in a consumer tree as surely as a dependency does
+          // a peer or optional entry closes a cycle in a consumer tree as surely as a dependency does
           const fieldsInstalled = [
             'dependencies',
             'peerDependencies',
             'optionalDependencies',
             'bundledDependencies',
           ];
-          const namesForbidden = fieldsInstalled.flatMap((field) =>
-            ['helpful-errors', 'domain-objects'].flatMap((name) => {
-              const entry = manifest[field] ?? {};
-              const isNamed = Array.isArray(entry)
-                ? entry.includes(name)
-                : name in entry;
-              return isNamed ? [`${field}.${name}`] : [];
-            }),
-          );
+          const fieldsFilled = fieldsInstalled.flatMap((field) => {
+            const entry = manifest[field] ?? {};
+            const names = Array.isArray(entry) ? entry : Object.keys(entry);
+            return names.length > 0 ? [{ field, names }] : [];
+          });
           expect({
-            namesForbidden,
-            fix: 'drop it from that field; devDependencies is the only home',
+            fieldsFilled,
+            fix: 'move each into devDependencies; type-fns is a leaf',
           }).toEqual({
-            namesForbidden: [],
-            fix: 'drop it from that field; devDependencies is the only home',
+            fieldsFilled: [],
+            fix: 'move each into devDependencies; type-fns is a leaf',
           });
         },
       );

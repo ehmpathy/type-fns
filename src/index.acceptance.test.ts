@@ -25,15 +25,22 @@ type Stamp = string & { _dglo: 'iso-time.IsoTimeStamp' };
  */
 const asConstraintSigns = (input: {
   error: Error;
-}): { isHelpfulError: boolean; exit: unknown; chain: string[] } => ({
+}): {
+  isHelpfulError: boolean;
+  exit: unknown;
+  http: unknown;
+  chain: string[];
+} => ({
   isHelpfulError: isHelpfulError(input.error),
   // .note = cast: `Error` declares no `code`; the mirror sets it at runtime. read as a consumer reads it
   exit: (input.error as Error & { code?: { exit?: number } }).code?.exit,
+  http: (input.error as Error & { code?: { http?: number } }).code?.http,
   chain: getAllChainNames({ of: input.error }),
 });
 const CONSTRAINT_SIGNS = {
   isHelpfulError: true,
   exit: 2,
+  http: 400,
   chain: ['ConstraintError', 'BadRequestError', 'HelpfulError'],
 };
 

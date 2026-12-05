@@ -47,6 +47,40 @@ exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps fr
 }
 `;
 
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] redact none of the parts, so metadata and cause both stay then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": "declined",
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": {
+    "exit": 2,
+    "http": 400,
+  },
+  "json": {
+    "cause": {},
+    "message": "✋ ConstraintError: payment failed
+
+{
+  "card": "1234"
+}",
+  },
+  "message": "✋ ConstraintError: payment failed
+
+{
+  "card": "1234"
+}",
+  "metadata": {
+    "card": "1234",
+    "cause": [Error: declined],
+  },
+  "name": "Error",
+}
+`;
+
 exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] redact the cause, keep the metadata then: the mirror renders it as helpful-errors does 1`] = `
 {
   "brand": "1.7.5",
@@ -75,6 +109,28 @@ exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps fr
   "metadata": {
     "card": "1234",
   },
+  "name": "Error",
+}
+`;
+
+exports[`HelpfulError, the mirror given: [case1] the members the mirror keeps from helpful-errors when: [t0] redact the metadata and the cause both then: the mirror renders it as helpful-errors does 1`] = `
+{
+  "brand": "1.7.5",
+  "cause": undefined,
+  "chain": [
+    "ConstraintError",
+    "BadRequestError",
+    "HelpfulError",
+  ],
+  "code": {
+    "exit": 2,
+    "http": 400,
+  },
+  "json": {
+    "message": "✋ ConstraintError: payment failed",
+  },
+  "message": "✋ ConstraintError: payment failed",
+  "metadata": undefined,
   "name": "Error",
 }
 `;

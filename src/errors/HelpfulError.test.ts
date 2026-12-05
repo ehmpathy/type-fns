@@ -77,6 +77,22 @@ const PARITY_CASES: {
       }).redact(['cause']),
   },
   {
+    description: 'redact the metadata and the cause both',
+    act: async ({ ConstraintError }) =>
+      new ConstraintError('payment failed', {
+        card: '1234',
+        cause: new Error('declined'),
+      }).redact(['metadata', 'cause']),
+  },
+  {
+    description: 'redact none of the parts, so metadata and cause both stay',
+    act: async ({ ConstraintError }) =>
+      new ConstraintError('payment failed', {
+        card: '1234',
+        cause: new Error('declined'),
+      }).redact([]),
+  },
+  {
     description: 'an instance code with a slug, which toJSON includes',
     act: async ({ ConstraintError }) =>
       new ConstraintError('rate limited', {

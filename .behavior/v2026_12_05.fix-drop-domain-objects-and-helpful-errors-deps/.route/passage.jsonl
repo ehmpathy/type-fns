@@ -192,3 +192,5 @@
 {"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"enroll-impl-behavior-intent","about":"nitpick.3","given":"5.1.execution.from_vision._.review.i006.02d7b28a2e9cb4cffd.r010._.given.by_peer.enroll-impl-behavior-intent.md","severity":"better","reason":"conceded review.peer: enroll-impl-behavior-intent nitpick.3 (better)"}
 {"stone":"5.1.execution.from_vision","status":"conceded","reviewer":"enroll-impl-behavior-intent","about":"nitpick.4","given":"5.1.execution.from_vision._.review.i006.02d7b28a2e9cb4cffd.r010._.given.by_peer.enroll-impl-behavior-intent.md","severity":"better","reason":"conceded review.peer: enroll-impl-behavior-intent nitpick.4 (better)"}
 {"stone":"5.1.execution.from_vision","status":"absorbed","reason":"absorbed review.peer: enroll-impl-behavior-intent"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"passed"}

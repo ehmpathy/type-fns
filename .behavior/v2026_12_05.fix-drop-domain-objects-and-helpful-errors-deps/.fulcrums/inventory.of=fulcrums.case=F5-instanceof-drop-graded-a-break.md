@@ -32,5 +32,8 @@ B, settled by the read above — no longer a best guess.
 ## .rework
 clean: a `!` in the title, a `BREAKING CHANGE:` footer.
 
+## .confirmed
+the director confirmed 2026-12-05: the tests change with the break, shipped as a major. the wish forbids a runtime import of helpful-errors, so `instanceof` against its classes cannot stay true; the test change follows from the wish. the replaced assertions (a stricter sign set) and the pins `[case5]` and `[case7]` stand.
+
 ## .verdict
 B — a break. the director set the test; the read met it at rhachet's cli classifier. ruled 2026-12-05.

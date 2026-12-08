@@ -5,17 +5,18 @@ the release action reads `break(scope):` for a major (F6), yet `.github/workflow
 - **A** — add `break` to the `types` list in `review.yml`, in this pr
 - **B** — return the title to `fix(deps)!:`; the check passes, the release computes a patch
 - **C** — leave the title; a human changes the gate, or merges past the red check
+- **D** — title `fix(deps)!:`, which the gate accepts and which marks the break; `package.json` set to `2.0.0`, which the release action takes as a manual bump
 
 ## .taken
-A. the gate and the release action must name the same types; commitlint already does. one added line, no other effect on the gate.
+D. the director ruled the gate edit out of this pr: the classifier refused it twice, and the director routes it up. B alone would ship the break as a patch.
 
-the edit to `review.yml` was refused twice by the session's permission classifier, as a change to a CI gate. it is not applied. the title stays `break(deps):`, and `pullreq-title` stays red until the director allows the edit or picks B or C.
+the release action (`.github/actions/please-release/action.yml`, step "crunch future semver") checks one case before it reads commit types: when `package.json` carries a version above the last `chore(release):` version (`1.22.0`), it releases that version as-is. so `2.0.0` in `package.json` makes the release a major, whatever the title type. the `!` keeps the break visible in the title and the squash commit.
 
 ## .rework
-clean: one line in `review.yml`, or a title edit.
+clean: a title edit and one line in `package.json`.
 
-## .confidence — 80%
-A follows from the release action and commitlint, both read at source. the open part is whether the director wants a CI-gate edit in this pr.
+## .confidence — 90%
+the manual-bump case is read at source. the open part is a release-time effect not seen until merge: the changelog's `breaks` section greps `break(...)`, so this change lists under fixes there, with the `!` in its line.
 
 ## .verdict
-open — awaits the director; reported.
+D — taken under the director's word that the gate edit is routed up and the check must go green.

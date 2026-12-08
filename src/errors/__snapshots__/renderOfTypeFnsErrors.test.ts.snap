@@ -1,0 +1,183 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`renderOfTypeFnsErrors given: [case1] the default render mode when: [t0] each type-fns error is thrown then: each renders as it did when minted by helpful-errors 1`] = `
+{
+  "assureRejection": {
+    "brand": "1.7.5",
+    "chain": [
+      "AssureIsOfTypeRejectionError",
+      "HelpfulError",
+    ],
+    "code": undefined,
+    "json": {
+      "message": "AssureIsOfTypeRejectionError: assure.rejection: input does not satisfy type.check 'isPositive'
+
+{
+  "check": "isPositive",
+  "input": -1
+}",
+    },
+    "message": "AssureIsOfTypeRejectionError: assure.rejection: input does not satisfy type.check 'isPositive'
+
+{
+  "check": "isPositive",
+  "input": -1
+}",
+    "metadata": {
+      "check": "isPositive",
+      "input": -1,
+    },
+    "name": "Error",
+  },
+  "frozenMutatorRefusal": {
+    "brand": "1.7.5",
+    "chain": [
+      "ConstraintError",
+      "BadRequestError",
+      "HelpfulError",
+    ],
+    "code": {
+      "exit": 2,
+      "http": 400,
+    },
+    "json": {
+      "message": "✋ ConstraintError: a frozen Map refuses .set()
+
+{
+  "kind": "Map",
+  "mutator": "set",
+  "hint": "copy it first, then mutate the copy: new Map(frozen)"
+}",
+    },
+    "message": "✋ ConstraintError: a frozen Map refuses .set()
+
+{
+  "kind": "Map",
+  "mutator": "set",
+  "hint": "copy it first, then mutate the copy: new Map(frozen)"
+}",
+    "metadata": {
+      "hint": "copy it first, then mutate the copy: new Map(frozen)",
+      "kind": "Map",
+      "mutator": "set",
+    },
+    "name": "Error",
+  },
+  "frozenTypedArrayRefusal": {
+    "brand": "1.7.5",
+    "chain": [
+      "ConstraintError",
+      "BadRequestError",
+      "HelpfulError",
+    ],
+    "code": {
+      "exit": 2,
+      "http": 400,
+    },
+    "json": {
+      "message": "✋ ConstraintError: asFrozenDeep can not freeze a typed array with elements
+
+{
+  "path": "value.page.bytes",
+  "kind": "Uint8Array",
+  "byteLength": 1,
+  "hint": "convert it to a plain array first, e.g. Array.from(bytes)"
+}",
+    },
+    "message": "✋ ConstraintError: asFrozenDeep can not freeze a typed array with elements
+
+{
+  "path": "value.page.bytes",
+  "kind": "Uint8Array",
+  "byteLength": 1,
+  "hint": "convert it to a plain array first, e.g. Array.from(bytes)"
+}",
+    "metadata": {
+      "byteLength": 1,
+      "hint": "convert it to a plain array first, e.g. Array.from(bytes)",
+      "kind": "Uint8Array",
+      "path": "value.page.bytes",
+    },
+    "name": "Error",
+  },
+}
+`;
+
+exports[`renderOfTypeFnsErrors given: [case2] the compact render mode, ERROR_EXPAND=false when: [t0] each type-fns error is thrown then: each renders its metadata as compact json 1`] = `
+{
+  "assureRejection": {
+    "brand": "1.7.5",
+    "chain": [
+      "AssureIsOfTypeRejectionError",
+      "HelpfulError",
+    ],
+    "code": undefined,
+    "json": {
+      "message": "AssureIsOfTypeRejectionError: assure.rejection: input does not satisfy type.check 'isPositive'
+
+{"check":"isPositive","input":-1}",
+    },
+    "message": "AssureIsOfTypeRejectionError: assure.rejection: input does not satisfy type.check 'isPositive'
+
+{"check":"isPositive","input":-1}",
+    "metadata": {
+      "check": "isPositive",
+      "input": -1,
+    },
+    "name": "Error",
+  },
+  "frozenMutatorRefusal": {
+    "brand": "1.7.5",
+    "chain": [
+      "ConstraintError",
+      "BadRequestError",
+      "HelpfulError",
+    ],
+    "code": {
+      "exit": 2,
+      "http": 400,
+    },
+    "json": {
+      "message": "✋ ConstraintError: a frozen Map refuses .set()
+
+{"kind":"Map","mutator":"set","hint":"copy it first, then mutate the copy: new Map(frozen)"}",
+    },
+    "message": "✋ ConstraintError: a frozen Map refuses .set()
+
+{"kind":"Map","mutator":"set","hint":"copy it first, then mutate the copy: new Map(frozen)"}",
+    "metadata": {
+      "hint": "copy it first, then mutate the copy: new Map(frozen)",
+      "kind": "Map",
+      "mutator": "set",
+    },
+    "name": "Error",
+  },
+  "frozenTypedArrayRefusal": {
+    "brand": "1.7.5",
+    "chain": [
+      "ConstraintError",
+      "BadRequestError",
+      "HelpfulError",
+    ],
+    "code": {
+      "exit": 2,
+      "http": 400,
+    },
+    "json": {
+      "message": "✋ ConstraintError: asFrozenDeep can not freeze a typed array with elements
+
+{"path":"value.page.bytes","kind":"Uint8Array","byteLength":1,"hint":"convert it to a plain array first, e.g. Array.from(bytes)"}",
+    },
+    "message": "✋ ConstraintError: asFrozenDeep can not freeze a typed array with elements
+
+{"path":"value.page.bytes","kind":"Uint8Array","byteLength":1,"hint":"convert it to a plain array first, e.g. Array.from(bytes)"}",
+    "metadata": {
+      "byteLength": 1,
+      "hint": "convert it to a plain array first, e.g. Array.from(bytes)",
+      "kind": "Uint8Array",
+      "path": "value.page.bytes",
+    },
+    "name": "Error",
+  },
+}
+`;

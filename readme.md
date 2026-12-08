@@ -229,6 +229,13 @@ const processUser = (input: { uuid: string }) => {
 };
 ```
 
+#### classify an error from type-fns
+
+type-fns ships with no runtime dependencies, so the errors it throws come from its own copy of the `helpful-errors` classes. `isHelpfulError(error)` from helpful-errors reads true for them, but `error instanceof HelpfulError` reads false.
+
+- classify with `isHelpfulError(error)` in place of `instanceof`
+- type a parameter that receives such an error as `Error`; a value already typed as a type-fns error reads as `never` after `isHelpfulError`
+
 ## companions
 
 ### `asFrozenDeep`

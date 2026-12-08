@@ -115,3 +115,12 @@ exports[`type-fns, built given: [case4] a payload asFrozenDeep can not freeze wh
   "hint": "convert it to a plain array first, e.g. Array.from(bytes)"
 }"
 `;
+
+exports[`type-fns, built given: [case5] a value that fails a type.check, via .assure when: [t0] isPositive.assure(-1) runs then: it throws the exported AssureIsOfTypeRejectionError, which helpful-errors still recognizes 1`] = `
+"AssureIsOfTypeRejectionError: assure.rejection: input does not satisfy type.check 'isPositive'
+
+{
+  "check": "isPositive",
+  "input": -1
+}"
+`;
